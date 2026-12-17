@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Repeticiones</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f2f2f2;
+            padding: 40px;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 30px;
+            max-width: 400px;
+            margin: auto;
+            border: 3px solid black;
+            border-radius: 10px;
+        }
+
+        .contador {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .numero {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid black;
+            border-radius: 5px;
+        }
+
+        .incrementar {
+            background: black;
+            color: white;
+        }
+
+        .reiniciar {
+            background: white;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Contador de ejercicio</h1>
+
+        <div class="contador">
+            <div>
+                <h2>Serie</h2>
+                <p class="numero" id="serie">1</p>
+            </div>
+
+            <div>
+                <h2>Repetición</h2>
+                <p class="numero" id="repeticion">0</p>
+            </div>
+        </div>
+
+        <p>Máximo 8 repeticiones por serie</p>
+
+        <button class="incrementar"
+            onclick="incrementar()">
+            Incrementar repetición
+        </button>
+
+        <br>
+
+        <button class="reiniciar"
+            onclick="reiniciar()">
+            Reiniciar contador
+        </button>
+
+    </div>
+
+    <script>
+        let serie = 1;
+        let repeticion = 0;
+        const limite = 8;
+
+        function incrementar() {
+
+            repeticion++;
+
+            if (repeticion === limite) {
+                serie++;
+                repeticion = 0;
+            }
+
+            document.getElementById("serie").textContent = serie;
+
+            document.getElementById("repeticion").textContent = repeticion;
+        }
+
+        function reiniciar() {
+            serie = 1;
+            repeticion = 0;
+
+            document.getElementById("serie").textContent = serie;
+            document.getElementById("repeticion").textContent = repeticion;
+        }
+    </script>
+
+</body>
+</html>
