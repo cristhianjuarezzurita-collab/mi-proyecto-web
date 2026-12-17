@@ -3,118 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contador de Repeticiones</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: #f2f2f2;
-            padding: 40px;
-        }
-
-        .contenedor {
-            background: white;
-            padding: 30px;
-            max-width: 400px;
-            margin: auto;
-            border: 3px solid black;
-            border-radius: 10px;
-        }
-
-        .contador {
-            display: flex;
-            justify-content: space-around;
-            margin: 30px 0;
-        }
-
-        .numero {
-            font-size: 40px;
-            font-weight: bold;
-        }
-
-        button {
-            padding: 12px 20px;
-            margin: 8px;
-            font-size: 16px;
-            cursor: pointer;
-            border: 2px solid black;
-            border-radius: 5px;
-        }
-
-        .incrementar {
-            background: black;
-            color: white;
-        }
-
-        .reiniciar {
-            background: white;
-            color: black;
-        }
-    </style>
+    <title>Contador de Ejercicios</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
-
 <body>
 
     <div class="contenedor">
+        <h1>Contador de Ejercicios</h1>
 
-        <h1>Contador de ejercicio</h1>
+        <div class="configuracion">
+            <h2>Configurar ejercicio</h2>
 
-        <div class="contador">
-            <div>
-                <h2>Serie</h2>
-                <p class="numero" id="serie">1</p>
-            </div>
+            <label for="limiteRepeticiones">
+                Repeticiones por serie:
+            </label>
+            <input
+                type="number"
+                id="limiteRepeticiones"
+                min="1"
+                value="12"
+            >
 
-            <div>
-                <h2>Repetición</h2>
-                <p class="numero" id="repeticion">0</p>
-            </div>
+            <label for="limiteSeries">
+                Cantidad de series:
+            </label>
+            <input
+                type="number"
+                id="limiteSeries"
+                min="1"
+                value="5"
+            >
+
+            <button id="configurar">Guardar configuración</button>
         </div>
 
-        <p>Máximo 8 repeticiones por serie</p>
+        <div class="contadores">
 
-        <button class="incrementar"
-            onclick="incrementar()">
-            Incrementar repetición
-        </button>
+            <div class="caja">
+                <h3>Repeticiones</h3>
+                <p id="repeticiones">0</p>
+                <small id="metaRepeticiones">Meta: 12</small>
+            </div>
 
-        <br>
+            <div class="caja">
+                <h3>Series</h3>
+                <p id="series">1</p>
+                <small id="metaSeries">Meta: 5</small>
+            </div>
 
-        <button class="reiniciar"
-            onclick="reiniciar()">
-            Reiniciar contador
-        </button>
+        </div>
+
+        <div class="progreso">
+            <p id="estado">Listo para comenzar</p>
+        </div>
+
+        <div class="botones">
+            <button id="sumar">+1 Repetición</button>
+            <button id="reiniciar" class="reiniciar">Reiniciar</button>
+        </div>
 
     </div>
 
-    <script>
-        let serie = 1;
-        let repeticion = 0;
-        const limite = 8;
-
-        function incrementar() {
-
-            repeticion++;
-
-            if (repeticion === limite) {
-                serie++;
-                repeticion = 0;
-            }
-
-            document.getElementById("serie").textContent = serie;
-
-            document.getElementById("repeticion").textContent = repeticion;
-        }
-
-        function reiniciar() {
-            serie = 1;
-            repeticion = 0;
-
-            document.getElementById("serie").textContent = serie;
-            document.getElementById("repeticion").textContent = repeticion;
-        }
-    </script>
-
+    <script src="java.js"></script>
 </body>
 </html>
